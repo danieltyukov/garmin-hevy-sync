@@ -67,9 +67,10 @@ counterpart to merge.
 Flows A and C run as child processes. hevy2garmin configures its own logging
 and global state, and a crash inside it should cost one flow rather than the
 whole run. The child gets the interpreter that is running garmin-hevy-sync
-(`python -m hevy2garmin.cli`), so it works without any virtualenv on PATH and
-stays windowless when the parent is `pythonw.exe`. It never receives the
-Garmin password (see [Sign-in](#sign-in)).
+(`python -m gh_sync.h2g_child`, which patches hevy2garmin and then runs its
+CLI), so it works without any virtualenv on PATH and stays windowless when the
+parent is `pythonw.exe`. It never receives the Garmin password (see
+[Sign-in](#sign-in)).
 
 ### Flow order is load-bearing
 
@@ -225,6 +226,12 @@ removes a `garmin_password` that older setups left in
 A failure to reach Garmin while a token store exists is reported as Garmin
 being unavailable, not as a sign-in problem, so nobody is sent to log in again
 because their Wi-Fi dropped.
+
+A sync never deletes the token file. garmin-auth, which hevy2garmin signs in
+with, deletes it when a sign-in is rejected and relies on the password to make
+a new one. Here there is no password to fall back on, and a failing token
+endpoint looks the same as a rejection, so `h2g_child.py` turns that deletion
+off. `login` replaces tokens that really are dead.
 
 ## Background scheduling
 

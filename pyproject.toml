@@ -25,7 +25,8 @@ dependencies = [
     # package replaces it). Pinned below the next minor so an unexpected final
     # release cannot change flows A and C under a running install.
     "hevy2garmin>=0.12.0,<0.13",
-    "garminconnect>=0.3.17,<0.4",
+    # Before 0.3.21 a dropped network connection was raised as a rejected sign-in.
+    "garminconnect>=0.3.21,<0.4",
     "requests>=2.33",
 ]
 
