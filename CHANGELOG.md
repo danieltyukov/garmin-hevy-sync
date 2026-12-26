@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- A failed connection no longer signs you out of Garmin. The hevy2garmin child deleted the tokens in `~/.garminconnect` whenever a sign-in with them failed, and garminconnect before 0.3.21 reported even a dropped network connection that way, so one bad moment stopped every later sync until someone ran `login`. The child now keeps the tokens and the next run tries them again. garminconnect 0.3.21 is the new minimum.
 - Routine sync lists your Garmin workouts again. hevy2garmin 0.12.0 put the listing's query string in the URL path, which garminconnect 0.3.17 rejects, so every run logged "Could not list Garmin workouts" and deduplicated routines against its local database only. The hevy2garmin child now starts through `gh_sync.h2g_child`, which fixes the listing and then runs the hevy2garmin CLI unchanged.
 
 ## [0.2.0] - 2026-10-03
